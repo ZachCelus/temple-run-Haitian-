@@ -552,8 +552,9 @@
     let ratePerKm = 40;
 
     let driverOnline = true;
-    let driverEarnings = 1450;
-    let driverTrips = 4;
+    let driverEarnings = 0;
+let driverTrips = 0;
+    
     let activeDriverRide = null;
     let searchTimer = null;
 
@@ -563,7 +564,7 @@
       { name: 'José Ramírez', initials: 'JR', rating: '5.0', vehicle: 'Poppi Comfort • Navy Blue', plate: 'RD-PP-2935', eta: 5 },
     ];
 
-    let incomingQueue = [
+    let incomingQueue = [];
       { id: 'req-1', passenger: 'Maria G.', fromId: 'veron', toId: 'bavaro' },
       { id: 'req-2', passenger: 'David K.', fromId: 'punta_cana', toId: 'cap_cana' },
       { id: 'req-3', passenger: 'Sophie L.', fromId: 'bayahibe', toId: 'la_romana' },
