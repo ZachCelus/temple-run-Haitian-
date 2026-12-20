@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Alèt Komino RD — Sit Ofisyèl & Aplikasyon | Zacharie Celus</title>
+    <meta name="description" content="Alèt Komino RD pa Zacharie Celus. Siveye epi pataje alèt imigrasyon an tan reyèl nan tout Repiblik Dominikèn (Lès, Santo Domingo, Nò/Cibao, Sid).">
+
+    <!-- PWA-ready meta tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Alèt Komino RD">
+    <meta name="theme-color" content="#0f172a">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet.js CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.9; }
+            100% { transform: scale(2.4); opacity: 0; }
+        }
+        .marker-pulse {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .marker-pulse::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: #ef4444;
+            animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        .live-dot {
+            position: relative;
+        }
+        .live-dot::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 9999px;
+            background: rgba(52, 211, 153, 0.6);
+            animation: pulse-ring 1.6s ease-out infinite;
+        }
+        .glass-header {
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .leaflet-top, .leaflet-bottom { z-index: 400 !important; }
+        .leaflet-popup-content-wrapper { border-radius: 18px; padding: 2px; box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.25); }
+        .leaflet-popup-content { margin: 12px 14px; }
+        .hero-grid {
+            background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-900 h-screen overflow-hidden select-none">
+
+    <!-- ============================================================ -->
+    <!-- VIEW 1: OFFICIAL LANDING PAGE (Paj Ofisyèl pou Pataje)       -->
+    <!-- ============================================================ -->
+    <div id="landing-view" class="h-screen overflow-y-auto bg-slate-950 text-white hero-grid relative">
+        <!-- Ambient glow -->
+        <div class="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[90vw] max-w-2xl h-72 bg-emerald-500/15 blur-3xl rounded-full"></div>
+
+        <!-- Landing Sticky Header -->
+        <header class="sticky top-0 z-50 glass-header border-b border-white/10 px-4 py-3">
+            <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950 flex items-center justify-center shadow-md">
+                        <i class="ph-bold ph-shield-warning text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-extrabold leading-none tracking-tight">Alèt Komino RD</p>
+                        <p class="text-[10px] text-amber-300 font-semibold mt-0.5">pa Zacharie Celus</p>
+                    </div>
+                </div>
+                <button onclick="openApp('map')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold px-3.5 py-2 rounded-full shadow-lg active:scale-95 transition flex items-center gap-1.5">
+                    <i class="ph-bold ph-arrow-right"></i>
+                    Ouvri App la
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="max-w-4xl mx-auto px-4 pt-10 pb-10 text-center relative z-10">
+            <!-- Live Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-[11px] font-extrabold tracking-wider uppercase mb-6">
+                <span class="live-dot w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+                AN TAN REYÈL • TOUT REPIBLIK DOMINIKÈN
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight text-white">
+                Pwoteje tèt ou ak kominote a <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-emerald-300">an tan reyèl</span>
+            </h1>
+
+            <p class="mt-4 text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
+                <strong>Alèt Komino RD</strong> se premye platfòm kominotè gratis pou Ayisyen nan tout Repiblik Dominikèn: <strong>Zòn Lès (Punta Cana / Higüey)</strong>, <strong>Gran Santo Domingo</strong>, <strong>Nò / Cibao</strong>, ak <strong>Zòn Sid</strong>.
+            </p>
+
+            <!-- Main CTA Buttons -->
+            <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
+                <button onclick="openApp('map')" class="w-full sm:w-auto flex-1 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-400 hover:to-red-500 text-white font-extrabold text-sm sm:text-base px-6 py-4 rounded-2xl shadow-[0_10px_30px_rgba(220,38,38,0.4)] flex items-center justify-center gap-2 active:scale-[0.98] transition">
+                    <i class="ph-bold ph-map-trifold text-xl"></i>
+                    Ouvri Aplikasyon an
+                </button>
+                <button onclick="shareOfficialWebsite()" class="w-full sm:w-auto bg-[#25D366] hover:bg-[#1ebd5a] text-slate-950 font-extrabold text-sm px-5 py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition">
+                    <i class="ph-bold ph-whatsapp-logo text-xl"></i>
+                    Pataje sou WhatsApp
+                </button>
+            </div>
+
+            <!-- Live Community Stats -->
+            <div class="mt-10 grid grid-cols-3 gap-2.5 sm:gap-4 max-w-lg mx-auto">
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 backdrop-blur">
+                    <p class="text-xl sm:text-2xl font-black text-red-400" id="landing-active-count">0</p>
+                    <p class="text-[11px] text-slate-300 font-semibold mt-0.5">Alèt Aktif</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 backdrop-blur">
+                    <p class="text-xl sm:text-2xl font-black text-amber-300">4</p>
+                    <p class="text-[11px] text-slate-300 font-semibold mt-0.5">Rejyon RD</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 backdrop-blur">
+                    <p class="text-xl sm:text-2xl font-black text-emerald-400">35+</p>
+                    <p class="text-[11px] text-slate-300 font-semibold mt-0.5">Vil / Zòn</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Regions Coverage Grid -->
+        <section class="max-w-4xl mx-auto px-4 pb-10">
+            <h2 class="text-lg sm:text-xl font-extrabold text-center mb-4">Zòn nou kouvri nan tout RD</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="openAppWithRegion('Zòn Lès (Este)')" class="text-left bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-4 transition active:scale-[0.99] flex items-center justify-between gap-3">
+                    <div>
+                        <p class="font-extrabold text-amber-300 text-sm">Zòn Lès (Este)</p>
+                        <p class="text-xs text-slate-300 mt-1">Punta Cana, Bávaro, Verón, Cabeza de Toro, Higüey, La Romana, San Pedro</p>
+                    </div>
+                    <i class="ph-bold ph-caret-right text-slate-400 text-lg shrink-0"></i>
+                </button>
+                <button onclick="openAppWithRegion('Gran Santo Domingo')" class="text-left bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-4 transition active:scale-[0.99] flex items-center justify-between gap-3">
+                    <div>
+                        <p class="font-extrabold text-emerald-300 text-sm">Gran Santo Domingo</p>
+                        <p class="text-xs text-slate-300 mt-1">Distrito Nacional, SD Este, SD Norte, SD Oeste, Boca Chica, San Cristóbal</p>
+                    </div>
+                    <i class="ph-bold ph-caret-right text-slate-400 text-lg shrink-0"></i>
+                </button>
+                <button onclick="openAppWithRegion('Zòn Nò / Cibao')" class="text-left bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-4 transition active:scale-[0.99] flex items-center justify-between gap-3">
+                    <div>
+                        <p class="font-extrabold text-sky-300 text-sm">Zòn Nò / Cibao</p>
+                        <p class="text-xs text-slate-300 mt-1">Santiago, Puerto Plata, Sosúa, Cabarete, La Vega, Moca, Dajabón, Mao</p>
+                    </div>
+                    <i class="ph-bold ph-caret-right text-slate-400 text-lg shrink-0"></i>
+                </button>
+                <button onclick="openAppWithRegion('Zòn Sid (Sur)')" class="text-left bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-4 transition active:scale-[0.99] flex items-center justify-between gap-3">
+                    <div>
+                        <p class="font-extrabold text-rose-300 text-sm">Zòn Sid (Sur)</p>
+                        <p class="text-xs text-slate-300 mt-1">Baní, Azua, San Juan, Barahona, Pedernales, Elías Piña, Jimaní</p>
+                    </div>
+                    <i class="ph-bold ph-caret-right text-slate-400 text-lg shrink-0"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Step-by-Step PWA Install Guide -->
+        <section class="max-w-4xl mx-auto px-4 pb-10">
+            <div class="bg-slate-900/90 border border-white/10 rounded-3xl p-5 sm:p-7 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0">
+                        <i class="ph-bold ph-device-mobile text-2xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-extrabold">Kòman pou enstale l sou telefòn ou</h2>
+                        <p class="text-xs text-slate-400">Gratis • Pa bezwen Play Store ni App Store</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                        <p class="font-extrabold text-amber-300 mb-1.5 flex items-center gap-1.5">
+                            <i class="ph-fill ph-apple-logo text-base"></i> iPhone (Safari)
+                        </p>
+                        <ol class="list-decimal list-inside space-y-1 text-slate-300">
+                            <li>Ouvri paj sa a nan <strong>Safari</strong>.</li>
+                            <li>Peze bouton <strong>Pataje</strong> (kare ak flèch anlè).</li>
+                            <li>Chwazi <strong>"Add to Home Screen"</strong>.</li>
+                        </ol>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                        <p class="font-extrabold text-emerald-300 mb-1.5 flex items-center gap-1.5">
+                            <i class="ph-fill ph-android-logo text-base"></i> Android (Chrome)
+                        </p>
+                        <ol class="list-decimal list-inside space-y-1 text-slate-300">
+                            <li>Ouvri paj sa a nan <strong>Chrome</strong>.</li>
+                            <li>Peze <strong>twa ti pwen</strong> anlè a.</li>
+                            <li>Chwazi <strong>"Install app"</strong> oswa <strong>"Add to Home screen"</strong>.</li>
+                        </ol>
+                    </div>
+                </div>
+                <button onclick="openApp('report')" class="w-full bg-white text-slate-950 hover:bg-slate-200 font-extrabold text-sm py-3.5 rounded-2xl flex items-center justify-center gap-2 active:scale-[0.99] transition">
+                    <i class="ph-bold ph-plus-circle text-lg text-red-600"></i>
+                    Siyale yon Alèt Kounye a
+                </button>
+            </div>
+        </section>
+
+        <!-- Official Landing Footer -->
+        <footer class="border-t border-white/10 py-6 px-4 text-center text-xs text-slate-400">
+            <p class="text-white font-bold">Zacharie Celus — <span class="text-amber-300">Created the app</span></p>
+            <p class="mt-1">Alèt Komino RD • Enfòmasyon pou pwoteje kominote ayisyèn nan tout Repiblik Dominikèn.</p>
+        </footer>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 2: FULL INTERACTIVE APP (Alèt Komino RD)                -->
+    <!-- ============================================================ -->
+    <div id="app-view" class="hidden h-screen flex flex-col overflow-hidden bg-slate-50 text-slate-900">
+
+        <!-- Top App Header (Glassmorphic) -->
+        <header class="glass-header text-white px-4 py-3 flex items-center justify-between shadow-lg z-50 shrink-0 border-b border-white/10">
+            <div class="flex items-center gap-2.5">
+                <button onclick="showLanding()" title="Retounen sou Paj Ofisyèl la" class="w-9 h-9 rounded-2xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center active:scale-95 transition">
+                    <i class="ph-bold ph-house text-lg"></i>
+                </button>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base font-extrabold leading-tight tracking-tight">Alèt Komino RD</h1>
+                        <span class="hidden sm:inline-flex items-center text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-amber-300 border border-white/10">pa Zacharie Celus</span>
+                    </div>
+                    <p class="text-[11px] text-slate-300 font-semibold flex items-center gap-1.5 mt-0.5">
+                        <span id="connection-dot" class="live-dot w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+                        <span id="connection-text" class="tracking-wide uppercase text-[10px]">AN TAN REYÈL • TOUT RD</span>
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="bg-red-600/95 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-md ring-1 ring-red-400/40">
+                    <i class="ph-fill ph-warning-circle text-sm"></i>
+                    <span id="active-count-num">0</span> Aktif
+                </span>
+            </div>
+        </header>
+
+        <!-- Main Content Area (Tabs) -->
+        <main class="flex-1 relative overflow-hidden">
+
+            <!-- TAB 1: KAT (Interactive DR Map) -->
+            <section id="tab-map" class="absolute inset-0 flex flex-col">
+                <!-- Region Quick Zoom Chips -->
+                <div class="absolute top-3 left-0 right-0 z-[450] px-3 flex gap-2 overflow-x-auto no-scrollbar pointer-events-auto">
+                    <button onclick="focusRegion('tout')" class="shrink-0 bg-slate-900 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-md active:scale-95 transition">Tout RD</button>
+                    <button onclick="focusRegion('Zòn Lès (Este)')" class="shrink-0 bg-white/95 backdrop-blur text-slate-800 text-xs font-semibold px-3 py-1.5 rounded-full shadow-md border border-slate-200 active:scale-95 transition">Lès (Punta Cana / Higüey)</button>
+                    <button onclick="focusRegion('Gran Santo Domingo')" class="shrink-0 bg-white/95 backdrop-blur text-slate-800 text-xs font-semibold px-3 py-1.5 rounded-full shadow-md border border-slate-200 active:scale-95 transition">Santo Domingo</button>
+                    <button onclick="focusRegion('Zòn Nò / Cibao')" class="shrink-0 bg-white/95 backdrop-blur text-slate-800 text-xs font-semibold px-3 py-1.5 rounded-full shadow-md border border-slate-200 active:scale-95 transition">Nò / Cibao (Santiago)</button>
+                    <button onclick="focusRegion('Zòn Sid (Sur)')" class="shrink-0 bg-white/95 backdrop-blur text-slate-800 text-xs font-semibold px-3 py-1.5 rounded-full shadow-md border border-slate-200 active:scale-95 transition">Sid (Baní / Barahona)</button>
+                </div>
+
+                <!-- Leaflet Map Container -->
+                <div id="map" class="w-full h-full bg-slate-200"></div>
+
+                <!-- Map Legend Pill -->
+                <div class="absolute bottom-4 left-3 z-[450] bg-white/95 backdrop-blur rounded-2xl px-3 py-2 shadow-lg border border-slate-200 flex items-center gap-3 text-[11px] font-bold">
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-red-600"></span> Aktif</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Konfime</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Kalme</span>
+                </div>
+
+                <!-- Floating Report Button on Map -->
+                <button onclick="switchTab('report')" class="absolute bottom-4 right-3 z-[450] bg-red-600 hover:bg-red-700 text-white font-bold text-sm px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2 active:scale-95 transition">
+                    <i class="ph-bold ph-plus-circle text-lg"></i>
+                    Siyale
+                </button>
+            </section>
+
+            <!-- TAB 2: ALÈT YO (Live Feed & Filters) -->
+            <section id="tab-feed" class="absolute inset-0 flex flex-col bg-slate-100 hidden">
+                <div class="bg-white border-b border-slate-200 p-3 space-y-2.5 shrink-0 shadow-sm">
+                    <div class="flex gap-2 overflow-x-auto no-scrollbar">
+                        <button data-status="tout" onclick="setStatusFilter('tout')" class="status-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white transition">Tout</button>
+                        <button data-status="aktif" onclick="setStatusFilter('aktif')" class="status-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-red-700 border border-red-200 transition">🔴 Aktif</button>
+                        <button data-status="konfime" onclick="setStatusFilter('konfime')" class="status-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-amber-700 border border-amber-200 transition">🟡 Konfime</button>
+                        <button data-status="kalme" onclick="setStatusFilter('kalme')" class="status-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-emerald-700 border border-emerald-200 transition">🟢 Kalme</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <select id="feed-region-filter" onchange="onFeedRegionChange()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-slate-900">
+                            <option value="tout">Tout Rejyon yo</option>
+                        </select>
+                        <select id="feed-city-filter" onchange="renderFeed()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-slate-900">
+                            <option value="tout">Tout Vil / Zòn</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="alerts-list" class="flex-1 overflow-y-auto p-3 space-y-3 pb-24"></div>
+            </section>
+
+            <!-- TAB 3: SIYALE (Rapid Report Form) -->
+            <section id="tab-report" class="absolute inset-0 overflow-y-auto bg-slate-50 p-4 pb-24 hidden">
+                <div class="max-w-lg mx-auto bg-white rounded-3xl shadow-sm border border-slate-200 p-5 space-y-4">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                        <div class="w-10 h-10 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center">
+                            <i class="ph-bold ph-megaphone text-2xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-extrabold text-slate-900">Siyale yon Alèt</h2>
+                            <p class="text-xs text-slate-500">Tout kominote a ap wè l an tan reyèl.</p>
+                        </div>
+                    </div>
+
+                    <form id="report-form" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-2">Sitiyasyon an *</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="status" value="aktif" class="peer sr-only" checked>
+                                    <div class="text-center p-2.5 rounded-2xl border-2 border-slate-200 peer-checked:border-red-600 peer-checked:bg-red-50 transition">
+                                        <div class="text-lg">🔴</div>
+                                        <div class="text-xs font-bold text-slate-800 mt-0.5">Aktif / Danje</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="status" value="konfime" class="peer sr-only">
+                                    <div class="text-center p-2.5 rounded-2xl border-2 border-slate-200 peer-checked:border-amber-500 peer-checked:bg-amber-50 transition">
+                                        <div class="text-lg">🟡</div>
+                                        <div class="text-xs font-bold text-slate-800 mt-0.5">Konfime</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="status" value="kalme" class="peer sr-only">
+                                    <div class="text-center p-2.5 rounded-2xl border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 transition">
+                                        <div class="text-lg">🟢</div>
+                                        <div class="text-xs font-bold text-slate-800 mt-0.5">Fini / Kalme</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="report-region" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Rejyon *</label>
+                                <select id="report-region" onchange="onReportRegionChange()" required class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm font-semibold rounded-2xl px-3 py-3 focus:outline-none focus:ring-2 focus:ring-slate-900"></select>
+                            </div>
+                            <div>
+                                <label for="report-city" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Vil / Zòn *</label>
+                                <select id="report-city" required class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm font-semibold rounded-2xl px-3 py-3 focus:outline-none focus:ring-2 focus:ring-slate-900"></select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="report-landmark" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Kote egzak / Pwen repè (opsyonèl)</label>
+                            <input id="report-landmark" type="text" placeholder="Ex: Devan Bomba Total, Semáforo, Parada..." class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-2xl px-3.5 py-3 focus:outline-none focus:ring-2 focus:ring-slate-900">
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex items-center justify-between gap-3">
+                            <div class="text-xs">
+                                <p class="font-bold text-slate-800">Pozisyon sou kat la</p>
+                                <p id="gps-status" class="text-slate-500">Y ap mete l nan sant vil la.</p>
+                            </div>
+                            <button type="button" onclick="getUserLocation()" class="shrink-0 bg-slate-900 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 active:scale-95 transition">
+                                <i class="ph-bold ph-crosshair text-base"></i>
+                                Sèvi ak GPS mwen
+                            </button>
+                        </div>
+                        <input type="hidden" id="report-lat">
+                        <input type="hidden" id="report-lng">
+
+                        <div>
+                            <label for="report-note" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Ti nòt / Detay *</label>
+                            <textarea id="report-note" rows="3" required placeholder="Kisa w wè? Konbyen machin? Nan ki direksyon y ap mache?" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-2xl px-3.5 py-3 focus:outline-none focus:ring-2 focus:ring-slate-900"></textarea>
+                        </div>
+
+                        <button id="submit-btn" type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-extrabold text-base py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition">
+                            <i class="ph-bold ph-paper-plane-right text-lg"></i>
+                            Voye Alèt la Kounye a
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- TAB 4: ENFÒ (Safety Tips, Contacts & PWA Install Guide) -->
+            <section id="tab-info" class="absolute inset-0 overflow-y-auto bg-slate-50 p-4 pb-24 hidden">
+                <div class="max-w-lg mx-auto space-y-4">
+
+                    <!-- Creator Credit Card (Prominent) -->
+                    <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white rounded-3xl shadow-md p-5 border border-white/10 flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950 flex items-center justify-center shadow-lg shrink-0 font-extrabold text-xl">
+                            ZC
+                        </div>
+                        <div class="min-w-0">
+                            <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                                <i class="ph-fill ph-seal-check"></i> Kreyatè Ofisyèl
+                            </span>
+                            <h2 class="text-lg font-extrabold tracking-tight mt-1">Zacharie Celus</h2>
+                            <p class="text-xs text-slate-300 font-medium">Created the app • Alèt Komino RD</p>
+                        </div>
+                    </div>
+
+                    <!-- How to Install (PWA) -->
+                    <div class="bg-slate-900 text-white rounded-3xl shadow-sm p-5 space-y-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center">
+                                <i class="ph-bold ph-device-mobile-camera text-xl"></i>
+                            </div>
+                            <h2 class="text-base font-extrabold">Kòman pou w enstale Alèt Komino RD</h2>
+                        </div>
+                        <div class="space-y-2.5 text-xs text-slate-200 leading-relaxed">
+                            <div class="bg-white/10 rounded-2xl p-3">
+                                <p class="font-bold text-amber-300 mb-0.5">📱 Sou iPhone (Safari):</p>
+                                <p>Peze bouton <strong>Pataje</strong> (kare ak flèch anlè) → desann epi chwazi <strong>"Add to Home Screen"</strong>.</p>
+                            </div>
+                            <div class="bg-white/10 rounded-2xl p-3">
+                                <p class="font-bold text-emerald-300 mb-0.5">🤖 Sou Android (Chrome):</p>
+                                <p>Peze <strong>twa ti pwen</strong> anlè a → chwazi <strong>"Install app"</strong> oswa <strong>"Add to Home screen"</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Safety Tips Card -->
+                    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+                                <i class="ph-bold ph-shield-check text-xl"></i>
+                            </div>
+                            <h2 class="text-base font-extrabold text-slate-900">Konsèy & Enfòmasyon</h2>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li class="flex gap-2.5">
+                                <i class="ph-fill ph-check-circle text-emerald-600 text-lg shrink-0 mt-0.5"></i>
+                                <span><strong>Rete kalm:</strong> Pa kouri epi pa fè bri si w wè yon operasyon. Toujou aji ak prudence.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <i class="ph-fill ph-check-circle text-emerald-600 text-lg shrink-0 mt-0.5"></i>
+                                <span><strong>Pwoteje dokiman w:</strong> Toujou kenbe paspò w, viza oswa kat rezidans ou an sekirite (ak yon foto nan telefòn ou).</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <i class="ph-fill ph-check-circle text-emerald-600 text-lg shrink-0 mt-0.5"></i>
+                                <span><strong>Verifye ak pataje:</strong> Sèvi ak bouton <em>"Konfime sa a"</em>, <em>"Sa pa vre"</em>, ak <em>"Pataje sou WhatsApp"</em> pou pwoteje tout kominote a.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Emergency Contacts Card -->
+                    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <div class="w-9 h-9 rounded-xl bg-red-100 text-red-600 flex items-center justify-center">
+                                <i class="ph-bold ph-phone-call text-xl"></i>
+                            </div>
+                            <h2 class="text-base font-extrabold text-slate-900">Nimewo Ijans (RD)</h2>
+                        </div>
+                        <div class="grid grid-cols-1 gap-2.5">
+                            <a href="tel:911" class="flex items-center justify-between p-3.5 rounded-2xl bg-red-50 border border-red-200 active:scale-[0.99] transition">
+                                <div>
+                                    <p class="font-extrabold text-red-700 text-sm">Ijans Nasyonal (9-1-1)</p>
+                                    <p class="text-xs text-red-600">Lapolis, Anbilans, Ponpye</p>
+                                </div>
+                                <span class="bg-red-600 text-white font-extrabold text-sm px-3 py-1.5 rounded-xl">911</span>
+                            </a>
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                                <div>
+                                    <p class="font-bold text-slate-800 text-sm">Anbasad Ayiti (Santo Domingo)</p>
+                                    <p class="text-xs text-slate-500">Asistans konsilè</p>
+                                </div>
+                                <a href="tel:8096865768" class="text-xs font-bold text-slate-900 bg-white border border-slate-300 px-3 py-1.5 rounded-xl">809-686-5768</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Sleek Bottom Navigation Bar (Elevated Center + Siyale Button) -->
+        <nav class="glass-nav border-t border-slate-200/80 px-2 pt-2 pb-1.5 flex justify-around items-end z-50 shrink-0 shadow-[0_-6px_20px_rgba(15,23,42,0.06)]">
+            <button data-tab="map" onclick="switchTab('map')" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-slate-900 font-bold transition">
+                <i class="ph-fill ph-map-trifold text-2xl"></i>
+                <span class="text-[11px]">Kat</span>
+            </button>
+            <button data-tab="feed" onclick="switchTab('feed')" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-slate-400 font-medium transition">
+                <i class="ph ph-bell-ringing text-2xl"></i>
+                <span class="text-[11px]">Alèt</span>
+            </button>
+            <button data-tab="report" onclick="switchTab('report')" class="nav-btn -mt-6 flex flex-col items-center gap-1 group">
+                <div class="w-14 h-14 rounded-full bg-gradient-to-br from-red-500 to-red-700 text-white shadow-[0_8px_20px_rgba(220,38,38,0.45)] flex items-center justify-center border-4 border-white group-active:scale-95 transition">
+                    <i class="ph-bold ph-plus text-2xl"></i>
+                </div>
+                <span class="text-[11px] font-extrabold text-red-600">Siyale</span>
+            </button>
+            <button data-tab="info" onclick="switchTab('info')" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-slate-400 font-medium transition">
+                <i class="ph ph-info text-2xl"></i>
+                <span class="text-[11px]">Enfòmasyon</span>
+            </button>
+        </nav>
+
+        <!-- Sleek Creator Footer Bar -->
+        <footer class="bg-slate-900 text-slate-300 text-center py-1.5 px-3 text-[10px] font-semibold tracking-wide shrink-0 z-50 border-t border-white/10">
+            <span class="text-white font-bold">Zacharie Celus</span> — <span class="text-amber-300">Created the app</span> • Alèt Komino RD
+        </footer>
+    </div>
+
+    <!-- Custom Toast Message Box -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[1000] bg-slate-900 text-white text-sm font-semibold px-4 py-2.5 rounded-2xl shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 max-w-[90vw] border border-white/10">
+        <span id="toast-icon">ℹ️</span>
+        <span id="toast-msg">Mesaj</span>
+    </div>
+
+    <!-- App Logic + Firebase Integration -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, updateDoc, doc, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const REGIONS_DATA = {
+            "Zòn Lès (Este)": {
+                center: [18.58, -68.65], zoom: 9,
+                cities: {
+                    "Punta Cana": [18.5601, -68.3725],
+                    "Bávaro": [18.6815, -68.4125],
+                    "Verón": [18.5905, -68.4265],
+                    "Cabeza de Toro": [18.6365, -68.3480],
+                    "Higüey": [18.6150, -68.7079],
+                    "La Romana": [18.4273, -68.9728],
+                    "San Pedro de Macorís": [18.4539, -69.3086],
+                    "El Seibo": [18.7656, -69.0389],
+                    "Hato Mayor": [18.7628, -69.2568]
+                }
+            },
+            "Gran Santo Domingo": {
+                center: [18.4861, -69.9312], zoom: 11,
+                cities: {
+                    "Distrito Nacional": [18.4861, -69.9312],
+                    "Santo Domingo Este": [18.4885, -69.8571],
+                    "Santo Domingo Norte": [18.5500, -69.9167],
+                    "Santo Domingo Oeste": [18.5000, -70.0000],
+                    "Boca Chica": [18.4500, -69.6000],
+                    "Villa Mella": [18.5580, -69.9030],
+                    "Los Alcarrizos": [18.5167, -70.0167],
+                    "San Cristóbal": [18.4167, -70.1000]
+                }
+            },
+            "Zòn Nò / Cibao": {
+                center: [19.4517, -70.6970], zoom: 9,
+                cities: {
+                    "Santiago de los Caballeros": [19.4517, -70.6970],
+                    "Navarrete": [19.5667, -70.8667],
+                    "Puerto Plata": [19.7934, -70.6884],
+                    "Sosúa": [19.7522, -70.5199],
+                    "Cabarete": [19.7498, -70.4083],
+                    "La Vega": [19.2221, -70.5296],
+                    "Moca": [19.3935, -70.5260],
+                    "San Francisco de Macorís": [19.3010, -70.2526],
+                    "Bonao": [18.9369, -70.4092],
+                    "Valverde (Mao)": [19.5519, -71.0781],
+                    "Montecristi": [19.8483, -71.6460],
+                    "Dajabón": [19.5488, -71.7083]
+                }
+            },
+            "Zòn Sid (Sur)": {
+                center: [18.45, -71.10], zoom: 8,
+                cities: {
+                    "Baní": [18.2796, -70.3318],
+                    "Azua": [18.4532, -70.7349],
+                    "San Juan de la Maguana": [18.8059, -71.2299],
+                    "Barahona": [18.2085, -71.1008],
+                    "Pedernales": [18.0384, -71.7440],
+                    "Elías Piña": [18.8767, -71.7050],
+                    "Jimaní": [18.4917, -71.8502]
+                }
+            }
+        };
+
+        const SAMPLE_ALERTS = [
+            {
+                id: 'sample-1', region: 'Zòn Lès (Este)', city: 'Verón',
+                landmark: 'Cruce de Verón (devan Bomba)', status: 'aktif',
+                note: 'Egzanp alèt: Yo wè yon kamyon blan ak ajan k ap kontwole machin nan krwazman an.',
+                lat: 18.5905, lng: -68.4265, timestamp: Date.now() - 8 * 60 * 1000,
+                confirmed: 5, cleared: 0, isSample: true
+            },
+            {
+                id: 'sample-2', region: 'Gran Santo Domingo', city: 'Santo Domingo Este',
+                landmark: 'Parada San Isidro', status: 'konfime',
+                note: 'Egzanp alèt: Gen patwouy ki te pase toupre parada a. Fè atansyon.',
+                lat: 18.4885, lng: -69.8571, timestamp: Date.now() - 22 * 60 * 1000,
+                confirmed: 4, cleared: 1, isSample: true
+            },
+            {
+                id: 'sample-3', region: 'Zòn Nò / Cibao', city: 'Santiago de los Caballeros',
+                landmark: 'Av. Estrella Sadhalá', status: 'aktif',
+                note: 'Egzanp alèt: Yo siyale yon operasyon kontwòl nan zòn nan.',
+                lat: 19.4517, lng: -70.6970, timestamp: Date.now() - 15 * 60 * 1000,
+                confirmed: 6, cleared: 0, isSample: true
+            },
+            {
+                id: 'sample-4', region: 'Zòn Lès (Este)', city: 'Higüey',
+                landmark: 'Salida a La Romana', status: 'kalme',
+                note: 'Egzanp alèt: Zòn nan klè kounye a. Yo te pase men yo ale deja.',
+                lat: 18.6150, lng: -68.7079, timestamp: Date.now() - 50 * 60 * 1000,
+                confirmed: 1, cleared: 5, isSample: true
+            },
+            {
+                id: 'sample-5', region: 'Zòn Nò / Cibao', city: 'Dajabón',
+                landmark: 'Zòn Mache a', status: 'konfime',
+                note: 'Egzanp alèt: Anpil kontwòl sou wout la jodi a, rete vijilan.',
+                lat: 19.5488, lng: -71.7083, timestamp: Date.now() - 35 * 60 * 1000,
+                confirmed: 3, cleared: 0, isSample: true
+            }
+        ];
+
+        let map = null;
+        let markersLayer = null;
+        let alerts = [...SAMPLE_ALERTS];
+        let currentStatusFilter = 'tout';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let appId = typeof __app_id !== 'undefined' ? __app_id : 'alet-komino-rd';
+        let isOnlineMode = false;
+
+        // View switching (Landing Page <-> App)
+        window.openApp = (tab = 'map') => {
+            document.getElementById('landing-view').classList.add('hidden');
+            document.getElementById('app-view').classList.remove('hidden');
+            window.switchTab(tab);
+            if (!map) initMap();
+            setTimeout(() => { if (map) map.invalidateSize(); }, 150);
+        };
+
+        window.openAppWithRegion = (region) => {
+            window.openApp('map');
+            setTimeout(() => window.focusRegion(region), 220);
+        };
+
+        window.showLanding = () => {
+            document.getElementById('app-view').classList.add('hidden');
+            document.getElementById('landing-view').classList.remove('hidden');
+        };
+
+        window.shareOfficialWebsite = () => {
+            const url = window.location.href;
+            const msg = `🚨 *ALÈT KOMINO RD* (pa Zacharie Celus) 🚨\nAplikasyon kominotè an tan reyèl pou Ayisyen nan tout Repiblik Dominikèn (Punta Cana, Santo Domingo, Santiago, Sid).\n\nOuvri l epi enstale l gratis sou telefòn ou:\n${url}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        };
+
+        function initDropdowns() {
+            const feedReg = document.getElementById('feed-region-filter');
+            const reportReg = document.getElementById('report-region');
+            Object.keys(REGIONS_DATA).forEach(r => {
+                feedReg.add(new Option(r, r));
+                reportReg.add(new Option(r, r));
+            });
+            window.onFeedRegionChange();
+            window.onReportRegionChange();
+        }
+
+        window.onFeedRegionChange = () => {
+            const reg = document.getElementById('feed-region-filter').value;
+            const citySel = document.getElementById('feed-city-filter');
+            citySel.innerHTML = '<option value="tout">Tout Vil / Zòn</option>';
+            if (reg === 'tout') {
+                Object.values(REGIONS_DATA).forEach(r => Object.keys(r.cities).forEach(c => citySel.add(new Option(c, c))));
+            } else if (REGIONS_DATA[reg]) {
+                Object.keys(REGIONS_DATA[reg].cities).forEach(c => citySel.add(new Option(c, c)));
+            }
+            renderFeed();
+        };
+
+        window.onReportRegionChange = () => {
+            const reg = document.getElementById('report-region').value;
+            const citySel = document.getElementById('report-city');
+            citySel.innerHTML = '';
+            if (REGIONS_DATA[reg]) Object.keys(REGIONS_DATA[reg].cities).forEach(c => citySel.add(new Option(c, c)));
+        };
+
+        function getCityCoords(region, city) {
+            if (REGIONS_DATA[region]?.cities[city]) return REGIONS_DATA[region].cities[city];
+            for (const r of Object.values(REGIONS_DATA)) if (r.cities[city]) return r.cities[city];
+            return [18.7357, -70.1627];
+        }
+
+        async function initFirebase() {
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) throw new Error('No config');
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                isOnlineMode = true;
+                listenToAlerts();
+            } catch (err) {
+                isOnlineMode = false;
+                updateUI();
+            }
+        }
+
+        function listenToAlerts() {
+            if (!currentUser || !db) return;
+            const alertsRef = collection(db, 'artifacts', appId, 'public', 'data', 'alerts');
+            onSnapshot(alertsRef, (snapshot) => {
+                const liveAlerts = [];
+                snapshot.forEach(docSnap => liveAlerts.push({ id: docSnap.id, ...docSnap.data() }));
+                liveAlerts.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                alerts = liveAlerts.length > 0 ? liveAlerts : [...SAMPLE_ALERTS];
+                updateUI();
+            }, () => {
+                showToast('Erè koneksyon ak baz done a.', '⚠️');
+            });
+        }
+
+        function initMap() {
+            if (map) return;
+            map = L.map('map', { zoomControl: false }).setView([18.7357, -70.1627], 8);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 18, attribution: '&copy; OpenStreetMap'
+            }).addTo(map);
+            L.control.zoom({ position: 'bottomright' }).addTo(map);
+            markersLayer = L.layerGroup().addTo(map);
+            map.on('click', (e) => {
+                const { lat, lng } = e.latlng;
+                document.getElementById('report-lat').value = lat.toFixed(5);
+                document.getElementById('report-lng').value = lng.toFixed(5);
+                document.getElementById('gps-status').textContent = `Pozisyon chwazi sou kat la (${lat.toFixed(3)}, ${lng.toFixed(3)})`;
+                showToast('Pozisyon mete pou pwochen alèt la!', '📍');
+            });
+            renderMapMarkers();
+        }
+
+        function createCustomMarkerIcon(status) {
+            if (status === 'aktif') {
+                return L.divIcon({
+                    className: '',
+                    html: `<div class="marker-pulse w-6 h-6 rounded-full bg-red-600 border-2 border-white shadow-lg"></div>`,
+                    iconSize: [24, 24], iconAnchor: [12, 12]
+                });
+            }
+            const color = status === 'konfime' ? 'bg-amber-500' : 'bg-emerald-600';
+            return L.divIcon({
+                className: '',
+                html: `<div class="w-5 h-5 rounded-full ${color} border-2 border-white shadow-md"></div>`,
+                iconSize: [20, 20], iconAnchor: [10, 10]
+            });
+        }
+
+        function renderMapMarkers() {
+            if (!markersLayer) return;
+            markersLayer.clearLayers();
+            alerts.forEach(alert => {
+                const fallback = getCityCoords(alert.region, alert.city);
+                const lat = Number(alert.lat) || fallback[0];
+                const lng = Number(alert.lng) || fallback[1];
+                const meta = getStatusMeta(alert.status);
+                const marker = L.marker([lat, lng], { icon: createCustomMarkerIcon(alert.status) });
+                marker.bindPopup(`
+                    <div class="min-w-[210px] font-sans">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${meta.badgeClass}">${meta.label}</span>
+                            <span class="text-[10px] text-slate-500">${formatTimeAgo(alert.timestamp)}</span>
+                        </div>
+                        <p class="font-bold text-slate-900 text-sm">${escapeHtml(alert.city)}</p>
+                        <p class="text-[10px] text-slate-500">${escapeHtml(alert.region || '')}</p>
+                        ${alert.landmark ? `<p class="text-xs font-semibold text-slate-700 mt-0.5">${escapeHtml(alert.landmark)}</p>` : ''}
+                        <p class="text-xs text-slate-700 mt-1 leading-snug">${escapeHtml(alert.note)}</p>
+                        <div class="flex gap-1.5 mt-2.5 pt-2 border-t border-slate-100">
+                            <button onclick="window.voteAlert('${alert.id}', 'confirmed')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold py-1.5 rounded-lg">👍 Konfime sa a (${alert.confirmed || 0})</button>
+                            <button onclick="window.voteAlert('${alert.id}', 'cleared')" class="flex-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold py-1.5 rounded-lg">✅ Sa pa vre (${alert.cleared || 0})</button>
+                        </div>
+                    </div>
+                `);
+                markersLayer.addLayer(marker);
+            });
+        }
+
+        function updateUI() {
+            const activeCount = alerts.filter(a => a.status === 'aktif').length;
+            document.getElementById('active-count-num').textContent = activeCount;
+            document.getElementById('landing-active-count').textContent = activeCount;
+            renderMapMarkers();
+            renderFeed();
+        }
+
+        function renderFeed() {
+            const container = document.getElementById('alerts-list');
+            const regFilter = document.getElementById('feed-region-filter').value;
+            const cityFilter = document.getElementById('feed-city-filter').value;
+            const filtered = alerts.filter(a => {
+                const matchStatus = currentStatusFilter === 'tout' || a.status === currentStatusFilter;
+                const matchReg = regFilter === 'tout' || a.region === regFilter;
+                const matchCity = cityFilter === 'tout' || a.city === cityFilter;
+                return matchStatus && matchReg && matchCity;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center border border-slate-200"><div class="text-3xl mb-2">🕊️</div><p class="font-bold text-slate-800">Pa gen alèt pou filtè sa a</p><p class="text-xs text-slate-500 mt-1">Tout sanble kalm nan zòn sa a kounye a.</p></div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(alert => {
+                const meta = getStatusMeta(alert.status);
+                const waUrl = buildWhatsAppUrl(alert);
+                return `
+                    <article class="bg-white rounded-3xl p-4 shadow-sm border ${meta.borderClass} space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${meta.badgeClass}">${meta.label}</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${escapeHtml(alert.region || '')}</span>
+                                    ${alert.isSample ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600">Egzanp</span>` : ''}
+                                </div>
+                                <h3 class="text-base font-extrabold text-slate-900 mt-1.5">${escapeHtml(alert.city)}</h3>
+                                ${alert.landmark ? `<p class="text-xs font-semibold text-slate-500 flex items-center gap-1"><i class="ph-bold ph-map-pin"></i> ${escapeHtml(alert.landmark)}</p>` : ''}
+                            </div>
+                            <span class="text-[11px] font-semibold text-slate-400 shrink-0">${formatTimeAgo(alert.timestamp)}</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(alert.note)}</p>
+                        <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+                            <button onclick="window.voteAlert('${alert.id}', 'confirmed')" class="flex-1 bg-slate-100 hover:bg-slate-200 active:scale-95 transition text-slate-800 text-xs font-bold py-2.5 rounded-2xl flex items-center justify-center gap-1">
+                                <span>👍</span> Konfime sa a <span class="bg-white px-1.5 py-0.5 rounded-lg text-[11px] shadow-sm">${alert.confirmed || 0}</span>
+                            </button>
+                            <button onclick="window.voteAlert('${alert.id}', 'cleared')" class="flex-1 bg-emerald-50 hover:bg-emerald-100 active:scale-95 transition text-emerald-700 text-xs font-bold py-2.5 rounded-2xl flex items-center justify-center gap-1">
+                                <span>✅</span> Sa pa vre <span class="bg-white px-1.5 py-0.5 rounded-lg text-[11px] shadow-sm">${alert.cleared || 0}</span>
+                            </button>
+                        </div>
+                        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="w-full bg-[#25D366] hover:bg-[#1ebd5a] text-white text-xs font-extrabold py-2.5 rounded-2xl flex items-center justify-center gap-2 active:scale-[0.99] transition shadow-sm">
+                            <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                            Pataje sou WhatsApp
+                        </a>
+                    </article>`;
+            }).join('');
+        }
+
+        function buildWhatsAppUrl(alert) {
+            const meta = getStatusMeta(alert.status);
+            const msg = `🚨 *ALÈT KOMINO RD* 🚨\nEstati: ${meta.label}\nRejyon: ${alert.region || ''}\nZòn/Vil: ${alert.city}${alert.landmark ? ` (${alert.landmark})` : ''}\nLè: ${formatTimeAgo(alert.timestamp)}\nDetay: ${alert.note}\n\n_Rete vijilan epi pataje pou pwoteje kominote a._`;
+            return `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        }
+
+        document.getElementById('report-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="ph-bold ph-spinner animate-spin text-lg"></i> Ap voye...`;
+            const region = document.getElementById('report-region').value;
+            const city = document.getElementById('report-city').value;
+            const landmark = document.getElementById('report-landmark').value.trim();
+            const note = document.getElementById('report-note').value.trim();
+            const status = document.querySelector('input[name="status"]:checked').value;
+            const latInput = parseFloat(document.getElementById('report-lat').value);
+            const lngInput = parseFloat(document.getElementById('report-lng').value);
+            const fallback = getCityCoords(region, city);
+
+            const newAlert = {
+                region, city, landmark, note, status,
+                lat: !isNaN(latInput) ? latInput : fallback[0] + (Math.random() - 0.5) * 0.01,
+                lng: !isNaN(lngInput) ? lngInput : fallback[1] + (Math.random() - 0.5) * 0.01,
+                timestamp: Date.now(),
+                confirmed: status === 'aktif' || status === 'konfime' ? 1 : 0,
+                cleared: status === 'kalme' ? 1 : 0,
+                isSample: false
+            };
+
+            try {
+                if (isOnlineMode && currentUser && db) {
+                    const alertsRef = collection(db, 'artifacts', appId, 'public', 'data', 'alerts');
+                    await addDoc(alertsRef, newAlert);
+                } else {
+                    newAlert.id = 'local-' + Date.now();
+                    alerts = [newAlert, ...alerts.filter(a => !a.isSample)];
+                    updateUI();
+                }
+                document.getElementById('report-form').reset();
+                window.onReportRegionChange();
+                document.getElementById('report-lat').value = '';
+                document.getElementById('report-lng').value = '';
+                document.getElementById('gps-status').textContent = 'Y ap mete l nan sant vil la.';
+                showToast('Alèt ou a pibliye! Mèsi.', '✅');
+                window.switchTab('map');
+                if (map) map.setView([newAlert.lat, newAlert.lng], 12);
+            } catch (err) {
+                showToast('Pa t kapab voye alèt la. Eseye ankò.', '⚠️');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="ph-bold ph-paper-plane-right text-lg"></i> Voye Alèt la Kounye a`;
+            }
+        });
+
+        window.voteAlert = async (id, field) => {
+            const target = alerts.find(a => a.id === id);
+            if (!target) return;
+            try {
+                if (isOnlineMode && currentUser && db && !target.isSample) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'alerts', id), { [field]: increment(1) });
+                } else {
+                    target[field] = (target[field] || 0) + 1;
+                    updateUI();
+                }
+                showToast('Mèsi paske w verifye enfòmasyon an!', field === 'cleared' ? '✅' : '👍');
+            } catch (err) {
+                showToast('Pa t kapab anrejistre vòt la.', '⚠️');
+            }
+        };
+
+        window.getUserLocation = () => {
+            const statusEl = document.getElementById('gps-status');
+            if (!navigator.geolocation) { statusEl.textContent = 'Telefòn nan pa sipòte GPS.'; return; }
+            statusEl.textContent = 'Ap chèche pozisyon w...';
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    document.getElementById('report-lat').value = pos.coords.latitude;
+                    document.getElementById('report-lng').value = pos.coords.longitude;
+                    statusEl.textContent = `GPS jwenn (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`;
+                    showToast('Pozisyon GPS ou ajoute!', '📍');
+                },
+                () => {
+                    statusEl.textContent = 'Pa ka jwenn GPS. Chwazi vil la.';
+                    showToast('Otorize GPS la nan telefòn ou.', '⚠️');
+                },
+                { enableHighAccuracy: true, timeout: 8000 }
+            );
+        };
+
+        window.focusRegion = (region) => {
+            if (!map) return;
+            if (region === 'tout') map.setView([18.7357, -70.1627], 8);
+            else if (REGIONS_DATA[region]) map.setView(REGIONS_DATA[region].center, REGIONS_DATA[region].zoom);
+        };
+
+        window.setStatusFilter = (status) => {
+            currentStatusFilter = status;
+            document.querySelectorAll('.status-chip').forEach(btn => {
+                const active = btn.dataset.status === status;
+                btn.classList.toggle('bg-slate-900', active);
+                btn.classList.toggle('text-white', active);
+            });
+            renderFeed();
+        };
+
+        window.switchTab = (tabName) => {
+            ['map', 'feed', 'report', 'info'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName));
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isActive = btn.dataset.tab === tabName;
+                btn.classList.toggle('text-slate-900', isActive);
+                btn.classList.toggle('font-bold', isActive);
+                btn.classList.toggle('text-slate-400', !isActive);
+                btn.classList.toggle('font-medium', !isActive);
+                const icon = btn.querySelector('i');
+                if (icon) icon.className = icon.className.replace(isActive ? 'ph ' : 'ph-fill ', isActive ? 'ph-fill ' : 'ph ');
+            });
+            if (tabName === 'map' && map) setTimeout(() => map.invalidateSize(), 120);
+        };
+
+        function getStatusMeta(status) {
+            if (status === 'aktif') return { label: '🔴 AKTIF / DANJE', badgeClass: 'bg-red-100 text-red-700', borderClass: 'border-red-200' };
+            if (status === 'konfime') return { label: '🟡 KONFIME', badgeClass: 'bg-amber-100 text-amber-800', borderClass: 'border-amber-200' };
+            return { label: '🟢 FINI / KALME', badgeClass: 'bg-emerald-100 text-emerald-700', borderClass: 'border-emerald-200' };
+        }
+
+        function formatTimeAgo(ts) {
+            if (!ts) return 'kounye a';
+            const diffMin = Math.floor((Date.now() - ts) / 60000);
+            if (diffMin < 1) return 'kounye a';
+            if (diffMin < 60) return `sa gen ${diffMin} minit`;
+            const diffHr = Math.floor(diffMin / 60);
+            if (diffHr < 24) return `sa gen ${diffHr} èdtan`;
+            return `sa gen ${Math.floor(diffHr / 24)} jou`;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        }
+
+        let toastTimer = null;
+        function showToast(msg, icon = 'ℹ️') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 3000);
+        }
+
+        initDropdowns();
+        initFirebase();
+        updateUI();
+    </script>
+</body>
+</html>
